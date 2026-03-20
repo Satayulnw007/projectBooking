@@ -1,8 +1,5 @@
 const nodemailer = require('nodemailer');
 
-console.log("เช็กอีเมล:", process.env.MAIL_USER);
-console.log("เช็กรหัสผ่าน:", process.env.MAIL_PASS);
-
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {

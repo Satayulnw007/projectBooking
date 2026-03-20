@@ -12,7 +12,7 @@ function getUser() {
 function getUserId() { return localStorage.getItem('user_id'); }
 
 function logout() {
-    localStorage.clear(); 
+    localStorage.clear();
     window.location.href = '/frontend/pages/home/home.html';
 }
 
@@ -43,7 +43,7 @@ function showToast(message) {
     toast.classList.add('show');
     toast.style.opacity = '1';
     toast.style.transform = 'translateY(0)';
-    
+
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(-16px)';

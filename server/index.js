@@ -12,7 +12,7 @@ const start = async () => {
         startReminderJob(); 
         
         app.listen(PORT, () => {
-            console.log(`🚀 Server is running on http://172.26.0.1:${PORT}`);
+            console.log(`🚀 Server is running on port ${PORT}`);
         });
     } catch (error) {
         console.error("❌ Failed to start the server:", error);

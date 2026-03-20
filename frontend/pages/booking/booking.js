@@ -95,7 +95,7 @@ function renderHistoryTable(list) {
                 </div>
             </td>
             <td class="px-5 py-4 text-xs text-slate-500">${new Date(b.borrow_date).toLocaleDateString('th-TH')}</td>
-            <td class="px-5 py-4 text-xs text-slate-500">${new Date(b.return_date || Date.now()).toLocaleDateString('th-TH')}</td>
+            <td class="px-5 py-4 text-xs text-slate-500">${b.return_date ? new Date(b.return_date).toLocaleDateString('th-TH') : '—'}</td>
             <td class="px-5 py-4">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                     คืนแล้ว
