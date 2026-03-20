@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e8520f',
+                        'primary-dark': '#c4430c',
+                        'primary-light': '#f97316',
+                        surface: '#faf9f7',
+                        'surface-dark': '#0f0a06',
+                        card: '#ffffff',
+                        'card-dark': '#1a100a'
+                    },
+                    fontFamily: {
+                        display: ['Anuphan', 'Sarabun', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <title>การยืมของฉัน - ห้องสมุดดิจิทัล</title>
+</head>
+
+<body class="bg-surface dark:bg-surface-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="toast" style="opacity:0;transform:translateY(-16px);"
+        class="fixed top-4 right-4 z-[9999] bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold pointer-events-none">
+    </div>
+    <div id="nav-placeholder"></div>
+
+    <section class="hero-bg relative pb-20 pt-10">
+        <div class="dot-grid absolute inset-0 pointer-events-none opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 py-12 relative z-10 text-white">
+            <p class="opacity-60 text-xs font-semibold uppercase tracking-widest mb-2">การยืมของฉัน</p>
+            <h1 class="text-3xl font-black mb-2">ติดตามการยืม-คืนหนังสือ</h1>
+            <p class="opacity-70 text-sm">ตรวจสอบสถานะ กำหนดคืน และประวัติการยืมหนังสือของคุณ</p>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-8 w-full -mt-12 relative z-20 fade-up d1">
+
+        <div id="not-logged-in"
+            class="hidden text-center py-20 bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+            <div class="text-6xl mb-4">🔒</div>
+            <h2 class="text-2xl font-bold mb-2">กรุณาเข้าสู่ระบบ</h2>
+            <p class="text-slate-500 mb-6">คุณต้องเข้าสู่ระบบก่อนจึงจะดูรายการยืม-คืนหนังสือได้</p>
+            <a href="/frontend/pages/register/reg.html"
+                class="inline-block bg-primary text-white px-6 py-2.5 rounded-xl font-bold hover:bg-primary-dark transition-colors">เข้าสู่ระบบ</a>
+        </div>
+
+        <div id="borrow-section" class="hidden space-y-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div
+                    class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-amber-50 dark:bg-amber-900/30 text-amber-500 rounded-xl flex items-center justify-center text-xl">
+                        📖</div>
+                    <div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400">กำลังยืม</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="count-active">0</div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-green-50 dark:bg-green-900/30 text-green-500 rounded-xl flex items-center justify-center text-xl">
+                        ✅</div>
+                    <div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400">คืนแล้ว</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="count-returned">0</div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 text-blue-500 rounded-xl flex items-center justify-center text-xl">
+                        🎟️</div>
+                    <div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400">โควตายืมได้อีก</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white" id="count-quota">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <div
+                    class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">📚 หนังสือที่กำลังยืม</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left whitespace-nowrap">
+                        <thead
+                            class="bg-slate-50 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-5 py-4">หนังสือ</th>
+                                <th class="px-5 py-4">วันที่ยืม</th>
+                                <th class="px-5 py-4">กำหนดคืน</th>
+                                <th class="px-5 py-4 text-center">สถานะ</th>
+                                <th class="px-5 py-4 text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="active-table"
+                            class="divide-y divide-slate-100 dark:divide-slate-800/50 bg-white dark:bg-card-dark">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ตารางประวัติการยืม -->
+            <div
+                class="bg-white dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                <div
+                    class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">📋 ประวัติการยืม</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left whitespace-nowrap">
+                        <thead
+                            class="bg-slate-50 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-5 py-4">หนังสือ</th>
+                                <th class="px-5 py-4">วันที่ยืม</th>
+                                <th class="px-5 py-4">วันที่คืน</th>
+                                <th class="px-5 py-4 text-center">สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table"
+                            class="divide-y divide-slate-100 dark:divide-slate-800/50 bg-white dark:bg-card-dark">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/nav.js"></script>
+    <script src="booking.js"></script>
+</body>
+
+</html>

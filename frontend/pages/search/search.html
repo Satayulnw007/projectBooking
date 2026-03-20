@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e8520f',
+                        'primary-dark': '#c4430c',
+                        'primary-light': '#f97316',
+                        surface: '#faf9f7',
+                        'surface-dark': '#0f0a06',
+                        card: '#ffffff',
+                        'card-dark': '#1a100a'
+                    },
+                    fontFamily: {
+                        display: ['Anuphan', 'Sarabun', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <title>ค้นหาหนังสือ - ห้องสมุดดิจิทัล</title>
+</head>
+
+<body
+    class="font-display bg-surface dark:bg-surface-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="toast" style="opacity:0;transform:translateY(-16px);"
+        class="fixed top-4 right-4 z-[9999] bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold pointer-events-none flex items-center gap-2">
+    </div>
+
+    <div id="nav-placeholder"></div>
+
+    <!-- Hero Search -->
+    <section class="hero-bg text-white relative overflow-hidden fade-up">
+        <div class="dot-grid absolute inset-0 pointer-events-none opacity-50"></div>
+        <div class="absolute -top-20 -right-20 w-72 h-72 bg-white/8 rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <p class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-2">ค้นหาหนังสือ</p>
+            <h1 class="text-3xl font-black mb-6 tracking-tight">พบหนังสือที่คุณต้องการ</h1>
+            <div class="flex gap-2 max-w-2xl mb-5">
+                <div class="flex-1 relative">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input id="search-input" type="text" placeholder="ชื่อหนังสือ, ผู้แต่ง, หมวดหมู่..."
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/50 text-sm outline-none focus:bg-white/25 focus:border-white/50 transition-all"
+                        oninput="filterBooks()" />
+                </div>
+                <button onclick="filterBooks()"
+                    class="bg-white text-primary font-bold px-6 py-3 rounded-xl hover:bg-white/90 active:scale-95 transition-all text-sm shadow-lg whitespace-nowrap">ค้นหา</button>
+            </div>
+            <!-- Category pills -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterByCategory('all')" id="cat-all"
+                    class="cat-btn active-filter text-xs px-4 py-2 rounded-full font-semibold bg-white/15 text-white border border-white/20">ทั้งหมด</button>
+                <button onclick="filterByCategory('Programming')" id="cat-Programming"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">Programming</button>
+                <button onclick="filterByCategory('Architecture')" id="cat-Architecture"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">Architecture</button>
+                <button onclick="filterByCategory('Self-Help')" id="cat-Self-Help"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">Self-Help</button>
+                <button onclick="filterByCategory('History')" id="cat-History"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">History</button>
+                <button onclick="filterByCategory('Finance')" id="cat-Finance"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">Finance</button>
+                <button onclick="filterByCategory('Horror')" id="cat-Horror"
+                    class="cat-btn text-xs px-4 py-2 rounded-full font-semibold bg-white/10 text-white/80 border border-white/15 hover:bg-white/20">Horror</button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="max-w-7xl mx-auto px-4 py-8 w-full fade-up d1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">ผลการค้นหา</h2>
+                <p id="result-count" class="text-sm text-slate-400 mt-0.5">กำลังโหลด...</p>
+            </div>
+            <div class="flex gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-xl">
+                <button onclick="filterByStatus('all')" id="btn-all"
+                    class="status-btn active-status text-xs px-3.5 py-2 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition-all">ทั้งหมด</button>
+                <button onclick="filterByStatus('available')" id="btn-available"
+                    class="status-btn text-xs px-3.5 py-2 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition-all">ว่าง</button>
+                <button onclick="filterByStatus('borrowed')" id="btn-borrowed"
+                    class="status-btn text-xs px-3.5 py-2 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition-all">ถูกยืม</button>
+            </div>
+        </div>
+        <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        <div id="no-result" class="hidden text-center py-20">
+            <div class="text-5xl mb-4">📭</div>
+            <p class="text-slate-400 text-sm font-medium">ไม่พบหนังสือที่ค้นหา</p>
+            <p class="text-slate-300 text-xs mt-1">ลองเปลี่ยนคำค้นหาหรือหมวดหมู่</p>
+        </div>
+        <!-- Pagination -->
+        <div id="pagination" class="flex items-center justify-center gap-1 mt-8"></div>
+    </section>
+
+    <footer class="mt-auto border-t border-slate-100 dark:border-slate-800/60 bg-white dark:bg-card-dark py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-400">© 2026 ระบบจัดการห้องสมุดอัจฉริยะ. สงวนลิขสิทธิ์ทั้งหมด.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/nav.js"></script>
+    <script src="search.js"></script>
+</body>
+
+</html>

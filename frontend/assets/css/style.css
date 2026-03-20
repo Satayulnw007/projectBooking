@@ -1,0 +1,340 @@
+/* ============================================================
+   style.css  —  ระบบห้องสมุดดิจิทัล (Full Responsive Version)
+   ============================================================ */
+
+/* ── 1. Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+/* ── 2. CSS Variables ──────────────────────────────────────────── */
+:root {
+    --primary:         #e8520f;
+    --primary-dark:    #c4430c;
+    --primary-light:   #f97316;
+
+    --surface:         #faf9f7;
+    --card:            #ffffff;
+    --border:          #f1f0ee;
+    --border-hover:    #e2e0dc;
+
+    --text-primary:    #0f172a;
+    --text-secondary: #475569;
+    --text-muted:      #94a3b8;
+
+    --green:           #16a34a;
+    --green-bg:        #dcfce7;
+    --red:             #dc2626;
+    --red-bg:          #fee2e2;
+    --amber:           #d97706;
+    --amber-bg:        #fef3c7;
+
+    --radius-sm:       8px;
+    --radius-md:       12px;
+    --radius-lg:       16px;
+    --radius-xl:       20px;
+    --radius-full:     9999px;
+
+    --shadow-sm:       0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md:       0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg:       0 12px 40px rgba(0,0,0,.12);
+    --shadow-primary:  0 8px 24px rgba(232,82,15,.25);
+
+    --nav-height:      64px;
+    --transition:      .2s cubic-bezier(.22,.68,0,1.2);
+}
+
+/* Dark mode support */
+html.dark {
+    --surface:         #0f0a06;
+    --card:            #1a100a;
+    --border:          #2a1a10;
+    --border-hover:    #3a2418;
+    --text-primary:    #f1f5f9;
+    --text-secondary:  #94a3b8;
+    --text-muted:      #475569;
+}
+
+/* ── 3. Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Anuphan', 'Sarabun', sans-serif;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── 4. Hero Section  ─────────────────────────── */
+.hero-bg {
+    background: linear-gradient(135deg, #e8520f 0%, #c4430c 45%, #9e3509 100%) !important;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 220px; 
+}
+
+.dot-grid {
+    position: absolute; 
+    inset: 0; 
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: .55;
+}
+
+/* ── 5. UI Components ──────────────────────────────────────────── */
+/* Navbar Dropdown */
+.dropdown {
+    position: absolute;
+    right: 0; 
+    top: calc(100% + 8px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform-origin: top right;
+    transition: opacity .15s ease, transform .15s ease;
+    z-index: 100;
+    min-width: 300px;
+}
+.dropdown.hidden { opacity: 0; transform: scale(.95); pointer-events: none; }
+
+/* Tabs (หน้า Booking) */
+.tab-active {
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: var(--shadow-primary);
+}
+
+/* Table Management */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(0,0,0,0.02);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+td {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+/* ── 6. Animations ────────────────────────────────────────────── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp .5s ease-out both; }
+.d1 { animation-delay: .1s; }
+.d2 { animation-delay: .2s; }
+.d3 { animation-delay: .3s; }
+
+/* ── 8. Stat Glass Cards (Home Hero) ──────────────────────────── */
+.stat-glass {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+}
+
+/* Float animations for stat cards */
+@keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-6px); }
+}
+@keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+}
+@keyframes float3 {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+}
+@keyframes float4 {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-7px); }
+}
+
+.float-1 { animation: float1 4.0s ease-in-out infinite; }
+.float-2 { animation: float2 4.5s ease-in-out infinite 0.5s; }
+.float-3 { animation: float3 3.8s ease-in-out infinite 1.0s; }
+.float-4 { animation: float4 4.2s ease-in-out infinite 1.5s; }
+
+/* ── 9. Book & Feature Cards / Misc ──────────────────────────── */
+
+/* Toast notification */
+#toast.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto;
+}
+
+/* Book card hover effect */
+.book-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+}
+
+/* Feature card hover */
+.feature-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border);
+}
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Pulse dot (online indicator in hero) */
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+}
+.pulse-dot { animation: pulse 2s ease-in-out infinite; }
+
+/* Skeleton loading shimmer */
+@keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+.skeleton {
+    background: linear-gradient(90deg, #f1f0ee 25%, #e8e7e4 50%, #f1f0ee 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.5s infinite;
+}
+html.dark .skeleton {
+    background: linear-gradient(90deg, #1e140e 25%, #2a1a10 50%, #1e140e 75%);
+    background-size: 800px 100%;
+}
+
+/* Active status filter button */
+.active-status {
+    background: white;
+    color: var(--primary) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+html.dark .active-status {
+    background: #1e293b;
+    color: var(--primary) !important;
+}
+
+/* Active category filter pill */
+.active-filter {
+    background: rgba(255,255,255,0.30) !important;
+    border-color: rgba(255,255,255,0.50) !important;
+    color: white !important;
+    font-weight: 700;
+}
+
+/* Tab form active (reg.html) */
+.tab-form-active {
+    color: var(--primary) !important;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+}
+
+/* Form input focus */
+.form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(232, 82, 15, 0.12);
+}
+
+/* Loading overlay (reg.html) */
+#loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.92);
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    backdrop-filter: blur(4px);
+}
+html.dark #loading-overlay {
+    background: rgba(15,10,6,0.92);
+}
+#loading-overlay.show { display: flex; }
+
+#spinner {
+    width: 44px; height: 44px;
+    border: 3px solid rgba(232,82,15,0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#checkmark {
+    display: none;
+    width: 44px; height: 44px;
+    background: #16a34a;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+}
+#checkmark.show { display: flex; }
+#checkmark svg {
+    width: 24px; height: 24px;
+    stroke: white; stroke-width: 2.5;
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Status dot pulse (search page) */
+.status-dot {
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+
+@media (max-width: 640px) {
+    h1 { font-size: 1.75rem !important; }
+    h2 { font-size: 1.5rem !important; }
+
+    .hero-bg {
+        padding: 40px 0;
+        min-height: 180px;
+    }
+
+    .dropdown {
+        position: fixed;
+        top: var(--nav-height);
+        left: 10px;
+        right: 10px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .table-wrap table {
+        min-width: 600px; 
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+}
